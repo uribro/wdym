@@ -2,9 +2,25 @@
 
 **Vague in. Real prompt out.**
 
-You type `fix the login bug`, and your agent guesses. `wdym` ("what do you mean?") sits in between. It turns a vague prompt or a messy dump into a real prompt, and you don't fill in a form to get there.
+`wdym` turns vague requests and messy notes into prompts your AI assistant can act on. It keeps your facts, adds the steps the task needs, and asks when only you can fill in a gap.
 
-It keeps what you said, adds what a good prompt of that kind needs, and leaves the finding out to the model. It is not tied to one assistant.
+[Install wdym](#install) · [Try it in your chat assistant](PROMPT.md)
+
+## Demos
+
+With `wdym` installed, write your request as usual. These examples show how an assistant can rewrite it and continue.
+
+### From a vague bug report to a testable fix
+
+![wdym adds a reproduction step, a narrow scope, and a test to “fix the login bug”](demo/login.gif)
+
+### From an email idea to three clarifying questions
+
+![wdym asks for the project and delay, the reason, and what the manager needs to do](demo/email.gif)
+
+### From shouted rules to clear instructions
+
+![wdym replaces “think step by step” and shouted rules with concrete steps and explains what it removed](demo/old-habits.gif)
 
 ## Install
 
@@ -30,132 +46,6 @@ curl -fsSL https://raw.githubusercontent.com/uribro/wdym/main/install.sh | bash
 It adds a short rules block to `AGENTS.md`. If your tool reads a different instructions file, name it with `bash -s -- --file path/to/file.md`. To take the block out again, use `bash -s -- --remove`. The script is short, so read it first if you prefer.
 
 **Chat assistants.** Open [`PROMPT.md`](PROMPT.md), copy everything below the line, and paste it into your assistant's custom instructions.
-
-## What it looks like
-
-Once it is installed you type the way you always do. There is no command to remember.
-
-### Three vague words
-
-You type:
-
-```
-fix the login bug
-```
-
-Your agent answers:
-
-> Working from:
->
-> ```
-> Fix the login bug.
->
-> Reproduce it first. If it is unclear which bug, stop and ask me.
-> Find the root cause and explain it in a sentence.
-> Fix only that. No refactoring.
->
-> Done means: a test that fails before the fix and passes after.
-> Finish with what you changed and why.
-> ```
->
-> Reproducing the login bug...
-
-Nothing to fill in. You did not say which login or since when, so the prompt tells the agent to find out, and to stop and ask if it can't.
-
-### A brain dump
-
-You type:
-
-```
-ok so login is broken again, the google one, it just throws me back to
-the login page, email works fine i think, started yesterday after we
-merged something, dont go refactoring everything like last time just
-fix it, and make sure tests pass before you say done
-```
-
-Your agent answers:
-
-> Working from:
->
-> ```
-> Bug: logging in with Google sends me back to the login page.
-> Works: email login, as far as I know.
-> Since: yesterday, after a merge.
->
-> Reproduce it first, then find the root cause and tell me what it is.
-> Fix only this bug. No refactoring.
->
-> Done means: all tests pass. Finish with what you changed.
-> ```
-
-Every fact is yours. `wdym` sorted them and added the first step and the report.
-
-### An everyday prompt
-
-You type:
-
-```
-write an email to my boss that the project will be late
-```
-
-Your assistant answers:
-
-> Working from:
->
-> ```
-> Write an email to my manager saying the project will be late.
->
-> Before writing, ask me up to three short questions: which project and
-> how late, why, and what I want from them.
->
-> Keep it direct and calm. Under 120 words, with a subject line.
-> ```
->
-> 1. Which project, and how late?
-> 2. What is the reason?
-> 3. Are you informing them, or asking them to approve a new date?
-
-Here the facts matter and only you have them, so it asks before it writes instead of inventing them.
-
-### A prompt written the old way
-
-You type:
-
-```
-Think step by step. IMPORTANT: you MUST fix the login bug!!! Be
-extremely thorough and NEVER skip anything.
-```
-
-Your agent answers:
-
-> Working from:
->
-> ```
-> Fix the login bug.
->
-> Reproduce it first. If it is unclear which bug, stop and ask me.
-> Find the root cause and explain it in a sentence.
-> Fix only that. No refactoring.
->
-> Done means: a test that fails before the fix and passes after.
-> Finish with what you changed and why.
-> ```
->
-> Removed: the capitals, "think step by step", and "be extremely thorough". Current models reason without being told to, and tend to overdo a shouted rule.
-
-## Demos
-
-### From a vague bug report to a testable fix
-
-![wdym adds a reproduction step, a narrow scope, and a test to “fix the login bug”](demo/login.gif)
-
-### From an email idea to three clarifying questions
-
-![wdym asks for the project and delay, the reason, and what the manager needs to do](demo/email.gif)
-
-### From shouted rules to clear instructions
-
-![wdym replaces “think step by step” and shouted rules with concrete steps and explains what it removed](demo/old-habits.gif)
 
 ## On demand, with a score
 
@@ -190,7 +80,7 @@ The rules come from the prompting guides that Anthropic, OpenAI, and Google publ
 - Many coding agents read `AGENTS.md`, but not all of them. Check which instructions file your tool reads, and point the installer at it with `--file`.
 - Scores come from a model reading a rubric, so expect a few points of variation between runs.
 
-The example outputs above are illustrative; your wording will differ.
+The demos show illustrative outputs. Your assistant’s wording may vary.
 
 This is an independent project, not affiliated with or endorsed by any model vendor.
 
