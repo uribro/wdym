@@ -145,9 +145,17 @@ Your agent answers:
 
 ## Demos
 
-| A coding prompt | An everyday prompt | A prompt written the old way |
-|---|---|---|
-| ![wdym turning "fix the login bug" into a full prompt](demo/login.png) | ![wdym turning a one-line email request into a full prompt](demo/email.png) | ![wdym removing "think step by step" and shouted rules from a prompt](demo/old-habits.png) |
+### From a vague bug report to a testable fix
+
+![wdym adds a reproduction step, a narrow scope, and a test to “fix the login bug”](demo/login.gif)
+
+### From an email idea to three clarifying questions
+
+![wdym asks for the project and delay, the reason, and what the manager needs to do](demo/email.gif)
+
+### From shouted rules to clear instructions
+
+![wdym replaces “think step by step” and shouted rules with concrete steps and explains what it removed](demo/old-habits.gif)
 
 ## On demand, with a score
 
