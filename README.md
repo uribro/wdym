@@ -45,7 +45,7 @@ curl -fsSL https://raw.githubusercontent.com/uribro/wdym/main/install.sh | bash
 
 It adds a short rules block to `AGENTS.md`. If your tool reads a different instructions file, name it with `bash -s -- --file path/to/file.md`. To take the block out again, use `bash -s -- --remove`. The script is short, so read it first if you prefer.
 
-**Chat assistants.** Open [`PROMPT.md`](PROMPT.md), copy everything below the line, and paste it into your assistant's custom instructions. Then write requests normally. Clear messages get a normal answer, while requests that would benefit from a rewrite get a prompt score and a short **Working from** rewrite before the assistant asks for details or continues. Use `wdym:` only for a standalone prompt review.
+**Chat assistants.** Open [`PROMPT.md`](PROMPT.md), copy everything below the line, and paste it into your assistant's custom instructions. Then write requests normally. Clear messages get a normal answer, while requests that would benefit from a rewrite get a prompt score and an explanation of what is missing and a copyable **Try this prompt instead** rewrite before the assistant asks for details or continues. Use `wdym:` only for a standalone prompt review.
 
 **Codex Cloud.** Paste the same instructions into **Personalization → Edit Codex custom instructions**. Start a new Codex chat and write normally. For a local Codex project, use the `AGENTS.md` installation above.
 
