@@ -2,7 +2,7 @@
 
 **Vague in. Real prompt out.**
 
-`wdym` turns vague requests and messy notes into prompts your AI assistant can act on. It keeps your facts, adds the steps the task needs, and asks when only you can fill in a gap.
+`wdym` helps anyone write a prompt that gets a better answer from an AI assistant. When a request is missing something that would affect the result, it scores the original and suggests a clearer version. It keeps your facts, adds what the task needs, and asks for details only you can provide.
 
 [Install wdym](#install) · [Try it in your chat assistant](PROMPT.md)
 
@@ -46,6 +46,8 @@ curl -fsSL https://raw.githubusercontent.com/uribro/wdym/main/install.sh | bash
 It adds a short rules block to `AGENTS.md`. If your tool reads a different instructions file, name it with `bash -s -- --file path/to/file.md`. To take the block out again, use `bash -s -- --remove`. The script is short, so read it first if you prefer.
 
 **Chat assistants.** Open [`PROMPT.md`](PROMPT.md), copy everything below the line, and paste it into your assistant's custom instructions. Then write requests normally. Clear messages get a normal answer, while requests that would benefit from a rewrite get a prompt score and a short **Working from** rewrite before the assistant asks for details or continues. Use `wdym:` only for a standalone prompt review.
+
+**Codex Cloud.** Paste the same instructions into **Personalization → Edit Codex custom instructions**. Start a new Codex chat and write normally. For a local Codex project, use the `AGENTS.md` installation above.
 
 ## On demand, with a score
 
