@@ -45,7 +45,7 @@ curl -fsSL https://raw.githubusercontent.com/uribro/wdym/main/install.sh | bash
 
 It adds a short rules block to `AGENTS.md`. If your tool reads a different instructions file, name it with `bash -s -- --file path/to/file.md`. To take the block out again, use `bash -s -- --remove`. The script is short, so read it first if you prefer.
 
-**Chat assistants.** Open [`PROMPT.md`](PROMPT.md), copy everything below the line, and paste it into your assistant's custom instructions.
+**Chat assistants.** Open [`PROMPT.md`](PROMPT.md), copy everything below the line, and paste it into your assistant's custom instructions. Then write requests normally. Clear messages get a normal answer, while requests that would benefit from a rewrite get a short **Working from** summary before the assistant continues. Use `wdym:` only for a standalone prompt review.
 
 ## On demand, with a score
 
