@@ -1,0 +1,12 @@
+{
+  "name": "wdym",
+  "owner": { "name": "uribro" },
+  "description": "wdym: turns a vague or messy prompt into one that works.",
+  "plugins": [
+    {
+      "name": "wdym",
+      "source": "./",
+      "description": "Turns a vague or messy prompt into one that works. Runs on every prompt through a hook, or on demand as a skill."
+    }
+  ]
+}

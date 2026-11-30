@@ -1,0 +1,23 @@
+{
+  "name": "wdym",
+  "version": "0.1.0",
+  "description": "Turns a vague or messy prompt into one that works. Runs on every prompt through a hook, or on demand as a skill.",
+  "author": {
+    "name": "uribro"
+  },
+  "repository": "https://github.com/uribro/wdym",
+  "license": "MIT",
+  "keywords": [
+    "prompt-engineering",
+    "prompts",
+    "prompt-improver",
+    "vague-prompts",
+    "hooks",
+    "agent-skills",
+    "agents-md",
+    "coding-agents",
+    "ai-agents",
+    "llm",
+    "developer-tools"
+  ]
+}
